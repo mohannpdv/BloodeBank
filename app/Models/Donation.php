@@ -11,10 +11,13 @@ class Donation extends Model
         'notes'
 
     ];
-public function donationTest(){
+public function donationTests(){
     return $this->hasMany(DonationTest::class);
 }
 public function donor(){
     return $this->belongsTo(Donor::class);
+}
+public function blodeUnits(){
+    return $this->hasMany(BlodeUnit::class);
 }
 }

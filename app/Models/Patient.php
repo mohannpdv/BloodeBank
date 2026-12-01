@@ -10,5 +10,9 @@ class Patient extends Model
         'email',
         'phone',
     ];
-    //
+public function blodeUnits(){
+    return $this->belongsToMany(BlodeUnit::class,'transfusion','patient_id','blode_unit_id')
+    ->withPivot('transfusion_date','notes')
+    ->withTimestamps();
+}
 }

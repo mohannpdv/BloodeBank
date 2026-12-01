@@ -14,7 +14,10 @@ class Donor extends Model
         'blode_type_id',
         'last_donation_date'
     ];
-public function donation(){
+public function donations(){
     return $this->hasMany(Donation::class);
+}
+public function blodeType(){
+    return $this->belongsTo(BlodeType::class);
 }
 }

@@ -18,11 +18,14 @@ class BlodeUnit extends Model
 public function blodeType(){
     return $this->belongsTo(BlodeType::class);
 }
-public function donations(){
+public function donation(){
     return $this->belongsTo(Donation::class);
 }
-public function transfusion(){
-    return $this->belongsToMany(Patient::class,'transfusion');
+public function patients(){
+    return $this->belongsToMany(Patient::class,'transfusion','blode_unit_id','patient_id')
+    ->withPivot('transfusion_date','notes')
+    ->withTimestamps();
 }
+
 
 }

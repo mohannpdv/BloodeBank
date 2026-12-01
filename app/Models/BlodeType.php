@@ -10,6 +10,11 @@ class BlodeType extends Model
         'name',
         'description'
     ];
+
+public function donors(){
+    return $this->hasMany(Donor::class);
+}
+
 public function blodeUnits(){
     return $this->hasMany(BlodeUnit::class);
 }
